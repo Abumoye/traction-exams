@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Professional HR Certification Examination | Traction Outsourcing Exams</title>
+  <meta name="description" content="Professional HR Certification Examination (Level 1) portal.">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="/css/exam.css">
+</head>
+<body>
+<header class="ex-header">
+  <div class="ex-header-inner">
+    <a class="ex-brand" href="/"><img src="/images/traction-outsourcing-logo.png" alt="Traction Outsourcing Limited"><span>Exams</span></a>
+    <nav class="ex-hnav">
+      <a href="/verify/">Verify a certificate</a>
+      <a href="https://tolnigeria.com/project/szh/hrtraining/">Back to course</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ex-section">
+ <div class="ex-wrap">
+
+  <div data-screen="setup" hidden>
+    <div class="ex-card ex-narrow ex-center">
+      <span class="ex-eyebrow">Exams</span>
+      <h1>The exam portal is being set up</h1>
+      <p class="ex-muted">Please check back soon, or contact your trainer.</p>
+    </div>
+  </div>
+
+  <!-- 1. Enter code -->
+  <div data-screen="login" hidden>
+    <div class="ex-card ex-narrow">
+      <span class="ex-eyebrow">Professional HR Certification</span>
+      <h1>Professional HR Certification Examination (Level 1)</h1>
+      <p class="ex-lead">Enter the personal access code you were given to begin, or to see your result.</p>
+      <div class="ex-facts">
+        <div class="ex-fact"><b>100</b><span>questions</span></div>
+        <div class="ex-fact"><b>2 hrs</b><span>time allowed</span></div>
+        <div class="ex-fact"><b>85%</b><span>pass mark</span></div>
+      </div>
+      <div class="ex-error" id="loginError" role="alert" hidden></div>
+      <form id="loginForm" autocomplete="off">
+        <label class="ex-field"><span>Access code</span>
+          <input id="codeInput" class="ex-code" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="e.g. SZH-7KQ2MX" required>
+        </label>
+        <button class="ex-btn" type="submit" id="loginBtn" style="width:100%">Continue</button>
+      </form>
+      <div class="ex-links">
+        <a href="/verify/">Verify a certificate</a>
+        <a href="/dispute/">Dispute a result</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Rules -->
+  <div data-screen="rules" hidden>
+    <div class="ex-card ex-narrow">
+      <span class="ex-eyebrow" id="rulesEyebrow">Before you begin</span>
+      <h1 id="rulesTitle">Hello</h1>
+      <div class="ex-resume" id="resumeBox" hidden>
+        <div><b>You have already started this exam.</b><br><span class="ex-muted">Your answers were saved. Time left: <b id="resumeLeft"></b></span></div>
+      </div>
+      <div id="rulesBody">
+        <ul class="ex-rules">
+          <li>You have <b>2 hours</b> for <b>100 questions</b>. The clock starts when you press Start and <b>cannot be paused</b>, even if you close this page.</li>
+          <li>Every question has one correct answer. The questions and answer options are in a different order for each candidate.</li>
+          <li>Your answers are saved automatically as you go. If your connection drops, keep working: it will catch up when you are back online.</li>
+          <li>You can go back and change answers and flag questions to look at again before you submit.</li>
+          <li>You will not see a score on screen. Your paper is reviewed and your result is released afterwards.</li>
+          <li>Stay on this page. Leaving the page or switching to another tab or app is recorded.</li>
+          <li>The exam is confidential. You may not copy, photograph, share or discuss any question.</li>
+        </ul>
+        <label class="ex-check"><input type="checkbox" id="agree"><span>I have read these rules. I will keep the exam content confidential and I will answer the questions on my own.</span></label>
+      </div>
+      <div class="ex-error" id="startError" role="alert" hidden></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="ex-btn" id="startBtn" disabled>Start exam</button>
+        <button class="ex-btn ex-ghost" id="rulesBack" type="button">Back</button>
+      </div>
+      <p class="ex-muted" style="margin-top:18px">New to online exams? <a href="#" id="practiceLink">Try two practice questions first</a>. The clock does not run and nothing is saved.</p>
+    </div>
+  </div>
+
+  <!-- 2b. Practice -->
+  <div data-screen="practice" hidden>
+    <div class="ex-topbar">
+      <div class="ex-topbar-row">
+        <div class="ex-qcount" id="pCount">Practice question 1 <small>of 2</small></div>
+        <div class="ex-timer"><span>Practice</span> <span>No clock</span></div>
+      </div>
+      <div class="ex-bar"><i id="pBar" style="width:50%"></i></div>
+      <div class="ex-savestate">Practice only. Nothing here is saved or marked.</div>
+    </div>
+    <div class="ex-layout">
+      <div>
+        <div class="ex-card">
+          <div class="ex-qmod">PRACTICE</div>
+          <div class="ex-qtext" id="pText"></div>
+          <div id="pOptions" role="radiogroup" aria-label="Answer options"></div>
+          <div class="ex-nav-row ex-nav">
+            <button class="ex-btn ex-ghost" id="pPrev" type="button">Previous</button>
+            <div class="ex-mid"><button class="ex-flagbtn" id="pFlag" type="button" aria-pressed="false">Flag for review</button></div>
+            <button class="ex-btn" id="pNext" type="button">Next</button>
+          </div>
+        </div>
+        <div class="ex-card" style="margin-top:16px">
+          <h3>How the exam page works</h3>
+          <ul>
+            <li>Tap an answer to choose it. Tap another to change it.</li>
+            <li><strong>Flag for review</strong> puts an orange dot on that question in the map so you can come back to it.</li>
+            <li>The <strong>question map</strong> shows answered questions in dark and lets you jump to any question.</li>
+            <li>Your answers are saved automatically. The timer at the top shows the time left.</li>
+            <li>When you are done, press <strong>Review and submit</strong>.</li>
+          </ul>
+          <div style="margin-top:14px"><button class="ex-btn" id="pDone" type="button">Back to the rules</button></div>
+        </div>
+      </div>
+      <aside class="ex-mapcard">
+        <h3>Question map</h3>
+        <div class="ex-map" id="pMap"></div>
+        <div class="ex-legend"><span><i class="ex-d"></i>Answered</span><span><i class="ex-f"></i>Flagged</span></div>
+        <div class="ex-submitrow"><button class="ex-btn ex-dark" type="button" disabled>Review and submit</button></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 3. Exam -->
+  <div data-screen="exam" hidden>
+    <div class="ex-topbar">
+      <div class="ex-topbar-row">
+        <div class="ex-qcount" id="qCount">Question 1 <small>of 100</small></div>
+        <div class="ex-timer" id="timer" aria-live="off"><span>Time left</span> <span id="timerText">2:00:00</span></div>
+      </div>
+      <div class="ex-bar"><i id="progressBar" style="width:0%"></i></div>
+      <div class="ex-savestate" id="saveState"></div>
+    </div>
+    <div class="ex-error" id="examError" role="alert" hidden></div>
+    <div class="ex-layout">
+      <div>
+        <div class="ex-card">
+          <div class="ex-qmod" id="qArea"></div>
+          <div class="ex-qtext" id="qText"></div>
+          <div id="qOptions" role="radiogroup" aria-label="Answer options"></div>
+          <div class="ex-nav-row ex-nav">
+            <button class="ex-btn ex-ghost" id="prevBtn" type="button">Previous</button>
+            <div class="ex-mid"><button class="ex-flagbtn" id="flagBtn" type="button" aria-pressed="false">Flag for review</button></div>
+            <button class="ex-btn" id="nextBtn" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+      <aside class="ex-mapcard">
+        <h3>Question map</h3>
+        <div class="ex-map" id="qMap"></div>
+        <div class="ex-legend"><span><i class="ex-d"></i>Answered</span><span><i class="ex-f"></i>Flagged</span></div>
+        <div class="ex-submitrow"><button class="ex-btn ex-dark" id="submitBtn" type="button">Review and submit</button></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 4. Submitted -->
+  <div data-screen="done" hidden>
+    <div class="ex-card ex-narrow ex-center">
+      <span class="ex-eyebrow">Paper submitted</span>
+      <h1 id="doneTitle">Thank you</h1>
+      <p class="ex-lead">Your answers have been received.</p>
+      <p class="ex-muted">Your paper will now be reviewed. We will release your result, and your certificate if you passed, after the review, usually within 24 hours. You will get an email, and you can also come back to this page and enter your access code at any time to see it.</p>
+      <div class="ex-links"><a href="https://tolnigeria.com/project/szh/hrtraining/">Back to the course page</a></div>
+    </div>
+  </div>
+
+  <!-- 5. Result released -->
+  <div data-screen="result" hidden>
+    <div class="ex-card ex-narrow">
+      <span class="ex-eyebrow">Your result</span>
+      <h1 id="resName">Result</h1>
+      <div class="ex-score">
+        <div class="ex-big" id="resPct">0%</div>
+        <div style="margin-top:12px"><span class="ex-badge" id="resBadge">Pass</span></div>
+        <div class="ex-who" id="resPass">Pass mark 85%</div>
+      </div>
+      <div class="ex-areas" id="resAreas"></div>
+      <div class="ex-certbox" id="certBox" hidden>
+        <h2>Your certificate</h2>
+        <p class="ex-muted" id="certText"></p>
+        <div class="ex-actions" style="justify-content:flex-start;margin-top:12px">
+          <a class="ex-btn" id="certView" href="#">View and download certificate</a>
+          <a class="ex-btn ex-ghost" id="certLinkedIn" href="#" target="_blank" rel="noopener">Add to LinkedIn</a>
+        </div>
+      </div>
+      <div class="ex-note ex-info" id="resitNote" hidden style="margin-top:22px"></div>
+      <div id="disputeBox" style="margin-top:22px"></div>
+      <div class="ex-foot">Exam content is confidential. Sharing or copying any question may lead to your result and certificate being withdrawn.</div>
+    </div>
+  </div>
+
+ </div>
+</main>
+
+<dialog id="submitDialog">
+  <h2>Submit your exam?</h2>
+  <p id="submitSummary" class="ex-muted"></p>
+  <div class="ex-dlg-actions">
+    <button class="ex-btn ex-ghost" id="dlgCancel" type="button">Keep working</button>
+    <button class="ex-btn" id="dlgConfirm" type="button">Submit now</button>
+  </div>
+</dialog>
+<footer class="ex-footer">
+  &copy; 2026 Traction Outsourcing Limited. All rights reserved. &nbsp;|&nbsp; <a href="https://tolnigeria.com/privacy-policy/">Privacy Policy</a> &nbsp;|&nbsp; <a href="mailto:partner@tolnigeria.com">partner@tolnigeria.com</a>
+</footer>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/exam.js"></script>
+<script src="/js/practice.js"></script>
+</body>
+</html>

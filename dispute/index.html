@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Dispute a result | Traction Outsourcing Exams</title>
+  <meta name="description" content="Ask for an exam result to be reviewed.">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="/css/exam.css">
+</head>
+<body>
+<header class="ex-header">
+  <div class="ex-header-inner">
+    <a class="ex-brand" href="/"><img src="/images/traction-outsourcing-logo.png" alt="Traction Outsourcing Limited"><span>Exams</span></a>
+    <nav class="ex-hnav">
+      <a href="/verify/">Verify a certificate</a>
+      <a href="https://tolnigeria.com/project/szh/hrtraining/">Back to course</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ex-section">
+ <div class="ex-wrap">
+  <div class="ex-card ex-narrow" id="dispCard">
+   <span class="ex-eyebrow">Result dispute</span>
+   <h1>Ask for your result to be reviewed</h1>
+   <p class="ex-lead">You can ask for a review within 7 days of your result being released.</p>
+   <ul class="ex-rules">
+     <li>A different reviewer marks your paper again and we check the exam record for any technical fault.</li>
+     <li>We reply by email within 5 working days. The decision of the second review is final.</li>
+     <li>If the fault was on our side, you will be offered a free resit.</li>
+   </ul>
+   <div class="ex-error" id="dispError" role="alert" hidden></div>
+   <form id="dispForm" autocomplete="off">
+     <label class="ex-field"><span>Access code</span><input id="dCode" class="ex-code" type="text" autocapitalize="characters" spellcheck="false" required></label>
+     <label class="ex-field"><span>Question numbers or topics you are querying (optional)</span><textarea id="dQuestions" rows="2" maxlength="1500"></textarea></label>
+     <label class="ex-field"><span>What is wrong with your result?</span><textarea id="dDetails" rows="5" maxlength="3000" required></textarea><small>Please be specific. For a technical problem, say what happened and roughly when.</small></label>
+     <button class="ex-btn" type="submit" id="dBtn" style="width:100%">Send dispute</button>
+   </form>
+  </div>
+  <div class="ex-card ex-narrow ex-center" id="dispDone" hidden>
+   <span class="ex-eyebrow">Received</span>
+   <h1>Your dispute has been received</h1>
+   <p class="ex-lead">Reference: <b id="dRef"></b></p>
+   <p class="ex-muted">We have emailed you a confirmation. We will reply within 5 working days.</p>
+   <div class="ex-links"><a href="/">Back to the exam page</a></div>
+  </div>
+ </div>
+</main>
+<footer class="ex-footer">
+  &copy; 2026 Traction Outsourcing Limited. All rights reserved. &nbsp;|&nbsp; <a href="https://tolnigeria.com/privacy-policy/">Privacy Policy</a> &nbsp;|&nbsp; <a href="mailto:partner@tolnigeria.com">partner@tolnigeria.com</a>
+</footer>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/dispute.js"></script>
+</body>
+</html>
