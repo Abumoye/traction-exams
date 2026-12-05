@@ -280,5 +280,5 @@
   /* ---------- start up ---------- */
   if (!API.configured) { show("setup"); return; }
   var saved = SES.get();
-  if (saved) lookup(saved, true); else show("login");
+  if (saved) { show("loading"); lookup(saved, true); } else show("login");
 })();

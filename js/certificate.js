@@ -21,6 +21,7 @@
   if (!id) return showMsg("<h1>Certificate</h1><p class=\"ex-muted\">No certificate number was given.</p>");
   if (!API.configured) return showMsg("<h1>Certificate</h1><p class=\"ex-muted\">The certificate service is being set up. Please try again soon.</p>");
 
+  showMsg("<h1>Loading your certificate...</h1><p class=\"ex-muted\">Please wait. The first load of the day can take up to 30 seconds.</p>");
   API.get({ action: "verify", id: id }).then(function (r) {
     if (!r.ok) return showMsg("<h1>Certificate</h1><p class=\"ex-muted\">" + FMT.esc(r.error || "Something went wrong.") + "</p>");
     if (!r.found) return showMsg("<h1>Certificate not found</h1><p class=\"ex-muted\">We could not find a certificate with this number.</p><div class=\"ex-actions\"><a class=\"ex-btn\" href=\"/verify/\">Verify a certificate</a></div>");

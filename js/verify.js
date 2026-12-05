@@ -7,7 +7,7 @@
     id = id.trim().toUpperCase();
     if (!id) return;
     if (!API.configured) { say('<div class="ex-note ex-warn">The verification service is being set up. Please try again soon.</div>'); return; }
-    say('<p class="ex-muted">Checking...</p>');
+    say('<p class="ex-muted">Checking... Please wait. The first check of the day can take up to 30 seconds.</p>');
     API.get({ action: "verify", id: id }).then(function (r) {
       if (!r.ok) return say('<div class="ex-error">' + FMT.esc(r.error || "Something went wrong.") + "</div>");
       if (!r.found) return say('<div class="ex-note ex-warn"><b>No certificate found</b> with the number ' + FMT.esc(id) + '. Please check the number and try again. If you are sure it is correct, contact ' + FMT.esc(CFG.SUPPORT_EMAIL) + ".</div>");
