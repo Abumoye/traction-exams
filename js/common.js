@@ -40,6 +40,13 @@
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
       });
     },
+    /* A small marker (no name, no code) that tells tolnigeria.com this browser has submitted the exam, so the exam card on the course page can grey out. */
+    markDone: function () {
+      try {
+        var host = location.hostname, dom = /(^|\.)tolnigeria\.com$/.test(host) ? "; Domain=.tolnigeria.com; Secure" : "";
+        document.cookie = "tol_exam_done=1; Max-Age=2592000; Path=/; SameSite=Lax" + dom;
+      } catch (e) {}
+    },
     linkedIn: function (c) {
       var i = String(c.issued).split("-"), u = String(c.validUntil).split("-");
       var q = [

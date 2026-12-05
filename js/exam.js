@@ -35,9 +35,14 @@
   function route(r) {
     if (r.state === "ready") return showRules(r, false);
     if (r.state === "resume") return beginExam(true);
-    if (r.state === "submitted") { $("#doneTitle").textContent = "Thank you, " + firstName(r.name); return show("done"); }
-    if (r.state === "released") return showResult(r);
+    if (r.state === "submitted" || r.state === "released") return showDone(r.name);
     show("login");
+  }
+  /* "Paper submitted" page. Also leaves a small marker for tolnigeria.com so the exam card on the course page greys out on this browser. */
+  function showDone(name) {
+    $("#doneTitle").textContent = "Thank you, " + firstName(name);
+    FMT.markDone();
+    show("done");
   }
   function firstName(n) { return String(n || "").split(" ")[0]; }
 
@@ -69,8 +74,7 @@
     var t0 = Date.now();
     API.get({ action: "start", code: S.code }).then(function (r) {
       if (!r.ok) { SES.clear(); setErr($("#loginError"), r.error || "Something went wrong."); return show("login"); }
-      if (r.state === "submitted") { $("#doneTitle").textContent = "Thank you, " + firstName(r.name || S.name); return show("done"); }
-      if (r.state === "released") return showResult(r);
+      if (r.state === "submitted" || r.state === "released") return showDone(r.name || S.name);
       S.name = r.name; S.questions = r.questions; S.startedAt = r.startedAt; S.deadline = r.deadline;
       S.skew = r.now - Date.now();   // server time minus this device's time
       S.answers = {}; S.flags = {}; S.switches = 0;
@@ -189,7 +193,7 @@
           var d = new Date(S.lastSaved);
           $("#saveState").textContent = "Saved " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           setErr($("#examError"), "");
-          if (r.state === "submitted") { S.inExam = false; clearInterval(S.tick); show("done"); }
+          if (r.state === "submitted") { S.inExam = false; clearInterval(S.tick); showDone(S.name); }
         }
       }).catch(function () {
         $("#saveState").textContent = "Not saved yet: no connection. Keep going, we will try again.";
@@ -233,8 +237,7 @@
         if (r && r.ok) {
           S.inExam = false; clearInterval(S.tick);
           try { localStorage.removeItem(draftKey()); } catch (e) {}
-          $("#doneTitle").textContent = "Thank you, " + firstName(S.name);
-          show("done");
+          showDone(S.name);
         } else {
           S.submitting = false; btn.disabled = false; btn.textContent = "Review and submit";
           setErr($("#examError"), (r && r.error) || "Your answers could not be submitted. Please try again.");
@@ -247,31 +250,6 @@
   }
 
   /* ---------- result ---------- */
-  function showResult(r) {
-    var passed = r.result === "Pass";
-    $("#resName").textContent = r.name;
-    $("#resPct").innerHTML = r.pct + "<small>%</small>";
-    var badge = $("#resBadge");
-    badge.textContent = passed ? "Pass" : "Did not pass";
-    badge.className = "ex-badge " + (passed ? "ex-b-pass" : "ex-b-fail");
-    var ar = $("#resAreas"); ar.innerHTML = "<h2>Your score by area</h2>";
-    (r.areas || []).forEach(function (a) {
-      var d = document.createElement("div"); d.className = "ex-area";
-      d.innerHTML = '<div class="ex-area-top"><span>' + FMT.esc(a.name) + ' (' + a.weight + '% of exam)</span><span>' + a.pct + '%</span></div><div class="ex-area-bar"><i style="width:' + Math.max(0, Math.min(100, a.pct)) + '%"></i></div>';
-      ar.appendChild(d);
-    });
-    var cb = $("#certBox");
-    if (r.certificate && r.certificate.status !== "Revoked") {
-      cb.hidden = false;
-      $("#certText").textContent = "Certificate " + r.certificate.id + ", valid until " + FMT.longDate(r.certificate.validUntil) + ".";
-      $("#certView").href = r.certificate.url;
-      $("#certLinkedIn").href = FMT.linkedIn({ id: r.certificate.id, course: CFG.COURSE, issued: r.certificate.issued, validUntil: r.certificate.validUntil });
-    } else cb.hidden = true;
-    var rn = $("#resitNote");
-    if (!passed) { rn.hidden = false; rn.textContent = "To sit the exam again, a resit fee of " + CFG.RESIT_FEE + " applies. Please speak to your trainer to arrange it. The area scores above show where to focus."; }
-    else rn.hidden = true;
-    show("result");
-  }
   /* ---------- start up ---------- */
   if (!API.configured) { show("setup"); return; }
   var saved = SES.get();

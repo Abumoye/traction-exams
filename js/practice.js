@@ -1,8 +1,11 @@
-/* Two practice questions (not part of the exam; nothing is saved or sent). */
+/* Five practice questions (not part of the exam; nothing is saved or sent). */
 (function () {
   var Q = [
     { t: "Practice question: which of these is a colour?", o: ["Table", "Green", "Run", "Door"] },
-    { t: "Practice question: how many days are in a week?", o: ["Five", "Six", "Seven", "Eight"] }
+    { t: "Practice question: how many days are in a week?", o: ["Five", "Six", "Seven", "Eight"] },
+    { t: "Practice question: which of these is a fruit?", o: ["Chair", "Pen", "Shoe", "Mango"] },
+    { t: "Practice question: what is 2 + 3?", o: ["Four", "Five", "Six", "Seven"] },
+    { t: "Practice question: which of these is used to tell the time?", o: ["Spoon", "Brush", "Clock", "Bucket"] }
   ];
   var $ = function (s) { return document.querySelector(s); };
   var link = $("#practiceLink"); if (!link) return;
@@ -13,7 +16,7 @@
     window.scrollTo(0, 0);
   }
   function render() {
-    var q = Q[cur];
+    var q = Q[cur], last = cur === Q.length - 1;
     $("#pCount").innerHTML = "Practice question " + (cur + 1) + " <small>of " + Q.length + "</small>";
     $("#pBar").style.width = ((cur + 1) / Q.length * 100) + "%";
     $("#pText").textContent = q.t;
@@ -29,7 +32,8 @@
     });
     $("#pFlag").setAttribute("aria-pressed", flags[cur] ? "true" : "false");
     $("#pFlag").textContent = flags[cur] ? "Flagged" : "Flag for review";
-    $("#pPrev").disabled = cur === 0; $("#pNext").disabled = cur === Q.length - 1;
+    $("#pPrev").disabled = cur === 0;
+    $("#pNext").textContent = last ? "Finish practice" : "Next";
     var map = $("#pMap"); map.innerHTML = "";
     Q.forEach(function (_, i) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = i + 1;
@@ -39,9 +43,12 @@
       map.appendChild(b);
     });
   }
-  link.addEventListener("click", function (e) { e.preventDefault(); cur = 0; ans = {}; flags = {}; render(); screen("practice"); });
+  function start() { cur = 0; ans = {}; flags = {}; render(); screen("practice"); }
+  link.addEventListener("click", function (e) { e.preventDefault(); start(); });
   $("#pPrev").addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  $("#pNext").addEventListener("click", function () { if (cur < Q.length - 1) { cur++; render(); } });
+  $("#pNext").addEventListener("click", function () { if (cur < Q.length - 1) { cur++; render(); } else screen("practice-done"); });
   $("#pFlag").addEventListener("click", function () { flags[cur] = !flags[cur]; render(); });
   $("#pDone").addEventListener("click", function () { screen("rules"); });
+  $("#pBackRules").addEventListener("click", function () { screen("rules"); });
+  $("#pAgain").addEventListener("click", start);
 })();

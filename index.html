@@ -72,7 +72,7 @@
           <li>Every question has one correct answer. The questions and answer options are in a different order for each candidate.</li>
           <li>Your answers are saved automatically as you go. If your connection drops, keep working: it will catch up when you are back online.</li>
           <li>You can go back and change answers and flag questions to look at again before you submit.</li>
-          <li>You will not see a score on screen. Your paper is reviewed and your result is released afterwards.</li>
+          <li>You will not see a score on screen. Your paper is reviewed and your result is sent to your email afterwards.</li>
           <li>Stay on this page. Leaving the page or switching to another tab or app is recorded.</li>
           <li>The exam is confidential. You may not copy, photograph, share or discuss any question.</li>
         </ul>
@@ -83,7 +83,7 @@
         <button class="ex-btn" id="startBtn" disabled>Start exam</button>
         <button class="ex-btn ex-ghost" id="rulesBack" type="button">Back</button>
       </div>
-      <p class="ex-muted" style="margin-top:18px">New to online exams? <a href="#" id="practiceLink">Try two practice questions first</a>. The clock does not run and nothing is saved.</p>
+      <p class="ex-muted" style="margin-top:18px">New to online exams? <a href="#practice" id="practiceLink">Try five practice questions first</a>. The clock does not run and nothing is saved.</p>
     </div>
   </div>
 
@@ -118,7 +118,7 @@
             <li>Your answers are saved automatically. The timer at the top shows the time left.</li>
             <li>When you are done, press <strong>Review and submit</strong>.</li>
           </ul>
-          <div style="margin-top:14px"><button class="ex-btn" id="pDone" type="button">Back to the rules</button></div>
+          <div style="margin-top:14px"><button class="ex-btn ex-ghost" id="pDone" type="button">Back to Before you begin</button></div>
         </div>
       </div>
       <aside class="ex-mapcard">
@@ -127,6 +127,20 @@
         <div class="ex-legend"><span><i class="ex-d"></i>Answered</span><span><i class="ex-f"></i>Flagged</span></div>
         <div class="ex-submitrow"><button class="ex-btn ex-dark" type="button" disabled>Review and submit</button></div>
       </aside>
+    </div>
+  </div>
+
+  <!-- 2c. Practice finished -->
+  <div data-screen="practice-done" hidden>
+    <div class="ex-card ex-narrow ex-center">
+      <span class="ex-eyebrow">Practice finished</span>
+      <h1>Well done</h1>
+      <p class="ex-lead">You have tried all five practice questions. Nothing here was saved or marked.</p>
+      <p class="ex-muted">Now go back to the <b>Before you begin</b> page to read the rules, tick the box and sign in properly for the real exam.</p>
+      <div class="ex-actions" style="justify-content:center;margin-top:18px">
+        <button class="ex-btn" id="pBackRules" type="button">Back to Before you begin</button>
+        <button class="ex-btn ex-ghost" id="pAgain" type="button">Practise again</button>
+      </div>
     </div>
   </div>
 
@@ -168,32 +182,7 @@
     <div class="ex-card ex-narrow ex-center">
       <span class="ex-eyebrow">Paper submitted</span>
       <h1 id="doneTitle">Thank you</h1>
-      <p class="ex-lead">Your answers have been received.</p>
-      <p class="ex-muted">Your paper will now be reviewed. We will release your result, and your certificate if you passed, after the review, usually within 24 hours. You will get an email, and you can also come back to this page and enter your access code at any time to see it.</p>
-      <div class="ex-links"><a href="https://tolnigeria.com/project/szh/hrtraining/">Back to the course page</a></div>
-    </div>
-  </div>
-
-  <!-- 5. Result released -->
-  <div data-screen="result" hidden>
-    <div class="ex-card ex-narrow">
-      <span class="ex-eyebrow">Your result</span>
-      <h1 id="resName">Result</h1>
-      <div class="ex-score">
-        <div class="ex-big" id="resPct">0%</div>
-        <div style="margin-top:12px"><span class="ex-badge" id="resBadge">Pass</span></div>
-      </div>
-      <div class="ex-areas" id="resAreas"></div>
-      <div class="ex-certbox" id="certBox" hidden>
-        <h2>Your certificate</h2>
-        <p class="ex-muted" id="certText"></p>
-        <div class="ex-actions" style="justify-content:flex-start;margin-top:12px">
-          <a class="ex-btn" id="certView" href="#">View and download certificate</a>
-          <a class="ex-btn ex-ghost" id="certLinkedIn" href="#" target="_blank" rel="noopener">Add to LinkedIn</a>
-        </div>
-      </div>
-      <div class="ex-note ex-info" id="resitNote" hidden style="margin-top:22px"></div>
-      <div class="ex-foot">Exam content is confidential. Sharing or copying any question may lead to your result and certificate being withdrawn.</div>
+      <p class="ex-lead">You can find your result in your email inbox with your certificate if you passed, after the review, usually within 48 hours.</p>
     </div>
   </div>
 
