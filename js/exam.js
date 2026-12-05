@@ -78,6 +78,7 @@
     $("#resumeBox").hidden = true; $("#rulesBody").hidden = false;
     $("#agree").checked = false; $("#startBtn").disabled = true; $("#startBtn").textContent = "Start exam";
     setErr($("#startError"), "");
+    if (window.ExamDevice) window.ExamDevice.prefetch();
     show("rules");
   }
   $("#agree").addEventListener("change", function () { $("#startBtn").disabled = !this.checked; });
@@ -112,11 +113,22 @@
       S.inExam = true; S.submitting = false;
       startTimer(); buildMap(); renderQ(); show("exam");
       scheduleSave(0);
+      reportDevice();
     }).catch(function () {
       btn.disabled = false; btn.textContent = "Start exam";
       if ($("[data-screen='rules']").hidden) { show("login"); setErr($("#loginError"), netMsg()); }
       else setErr($("#startError"), netMsg());
     });
+  }
+
+  /* Tells the exam team what device the exam was started on and roughly where. Runs after the exam is already on
+     screen, never delays it, and does nothing if anything goes wrong. The server keeps only the first report. */
+  function reportDevice() {
+    try {
+      if (!window.ExamDevice) return;
+      var code = S.code;
+      window.ExamDevice.collect().then(function (env) { return API.post({ action: "device", code: code, env: env }); }).catch(function () {});
+    } catch (e) {}
   }
 
   function nowServer() { return Date.now() + S.skew; }

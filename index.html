@@ -75,6 +75,7 @@
           <li>You will not see a score on screen. Your paper is reviewed and your result is sent to your email afterwards.</li>
           <li>Stay on this page. Leaving the page or switching to another tab or app is recorded.</li>
           <li>The exam is confidential. You may not copy, photograph, share or discuss any question.</li>
+          <li>For exam security, when you press Start we record the type of device and browser you are using, your internet address and your approximate location (city and country).</li>
         </ul>
         <label class="ex-check"><input type="checkbox" id="agree"><span>I have read these rules. I will keep the exam content confidential and I will answer the questions on my own.</span></label>
       </div>
@@ -181,7 +182,7 @@
     <div class="ex-card ex-narrow ex-center">
       <span class="ex-eyebrow">Exam booked</span>
       <h1 id="nyTitle">Hello</h1>
-      <p class="ex-lead">Your exam opens on <b id="nyDate"></b> at <b id="nyTime"></b> (Nigerian time).</p>
+      <p class="ex-lead">Your exam opens on <b id="nyDate"></b> at <b id="nyTime"></b>.</p>
       <p class="ex-muted">Your access code works from that time. Come back to this page then; you can leave this page open and it will check for you. You must start within one hour of the starting time.</p>
       <div class="ex-actions" style="justify-content:center;margin-top:18px">
         <button class="ex-btn" id="nyCheck" type="button">Check again</button>
@@ -195,7 +196,7 @@
     <div class="ex-card ex-narrow ex-center">
       <span class="ex-eyebrow">Access code expired</span>
       <h1 id="exTitle">Hello</h1>
-      <p class="ex-lead">Your exam was booked for <b id="exDate"></b> at <b id="exTime"></b> (Nigerian time). The access code could only be used for <span id="exMins">60</span> minutes after the starting time, and that time has passed.</p>
+      <p class="ex-lead">Your exam was booked for <b id="exDate"></b> at <b id="exTime"></b>. The access code could only be used for <span id="exMins">60</span> minutes after the starting time, and that time has passed.</p>
       <p class="ex-muted">Please contact your trainer to arrange a new date.</p>
       <div class="ex-actions" style="justify-content:center;margin-top:18px">
         <button class="ex-btn ex-ghost" id="exBack" type="button">Back to sign in</button>
@@ -228,6 +229,7 @@
 </footer>
 <script src="/js/config.js"></script>
 <script src="/js/common.js"></script>
+<script src="/js/device.js"></script>
 <script src="/js/exam.js"></script>
 <script src="/js/practice.js"></script>
 </body>
