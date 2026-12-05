@@ -9,7 +9,7 @@
   ];
   var $ = function (s) { return document.querySelector(s); };
   var link = $("#practiceLink"); if (!link) return;
-  var cur = 0, ans = {}, flags = {};
+  var cur = 0, ans = {}, flags = {}, back = "rules";   // where "Back to EXAMS" goes: the rules page, or the "exam booked" page
 
   function screen(id) {
     document.querySelectorAll("[data-screen]").forEach(function (e) { e.hidden = e.getAttribute("data-screen") !== id; });
@@ -44,11 +44,12 @@
     });
   }
   function start() { cur = 0; ans = {}; flags = {}; render(); screen("practice"); }
-  link.addEventListener("click", function (e) { e.preventDefault(); start(); });
+  link.addEventListener("click", function (e) { e.preventDefault(); back = "rules"; start(); });
+  var link2 = $("#practiceLink2"); if (link2) link2.addEventListener("click", function () { back = "notyet"; start(); });
   $("#pPrev").addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
   $("#pNext").addEventListener("click", function () { if (cur < Q.length - 1) { cur++; render(); } else screen("practice-done"); });
   $("#pFlag").addEventListener("click", function () { flags[cur] = !flags[cur]; render(); });
-  $("#pDone").addEventListener("click", function () { screen("rules"); });
-  $("#pBackRules").addEventListener("click", function () { screen("rules"); });
+  $("#pDone").addEventListener("click", function () { screen(back); });
+  $("#pBackRules").addEventListener("click", function () { screen(back); });
   $("#pAgain").addEventListener("click", start);
 })();

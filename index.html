@@ -176,6 +176,33 @@
     </div>
   </div>
 
+  <!-- 1b. Booked, but the exam is not open yet -->
+  <div data-screen="notyet" hidden>
+    <div class="ex-card ex-narrow ex-center">
+      <span class="ex-eyebrow">Exam booked</span>
+      <h1 id="nyTitle">Hello</h1>
+      <p class="ex-lead">Your exam opens on <b id="nyDate"></b> at <b id="nyTime"></b> (Nigerian time).</p>
+      <p class="ex-muted">Your access code works from that time. Come back to this page then; you can leave this page open and it will check for you. You must start within one hour of the starting time.</p>
+      <div class="ex-actions" style="justify-content:center;margin-top:18px">
+        <button class="ex-btn" id="nyCheck" type="button">Check again</button>
+        <button class="ex-btn ex-ghost" id="practiceLink2" type="button">Try five practice questions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1c. Booked, but the one-hour window has passed -->
+  <div data-screen="expired" hidden>
+    <div class="ex-card ex-narrow ex-center">
+      <span class="ex-eyebrow">Access code expired</span>
+      <h1 id="exTitle">Hello</h1>
+      <p class="ex-lead">Your exam was booked for <b id="exDate"></b> at <b id="exTime"></b> (Nigerian time). The access code could only be used for <span id="exMins">60</span> minutes after the starting time, and that time has passed.</p>
+      <p class="ex-muted">Please contact your trainer to arrange a new date.</p>
+      <div class="ex-actions" style="justify-content:center;margin-top:18px">
+        <button class="ex-btn ex-ghost" id="exBack" type="button">Back to sign in</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 4. Submitted -->
   <div data-screen="done" hidden>
     <div class="ex-card ex-narrow ex-center">
