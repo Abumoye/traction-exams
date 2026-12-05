@@ -36,8 +36,28 @@
     if (r.state === "ready") return showRules(r, false);
     if (r.state === "resume") return beginExam(true);
     if (r.state === "submitted" || r.state === "released") return showDone(r.name);
+    if (r.state === "notyet") return showNotYet(r);
+    if (r.state === "expired") return showExpired(r);
     show("login");
   }
+  /* Booked candidates: the code only works from the starting time (checked on the server) until one hour later. */
+  var nyTimer = null;
+  function showNotYet(r) {
+    $("#nyTitle").textContent = "Hello, " + firstName(r.name);
+    $("#nyDate").textContent = r.date; $("#nyTime").textContent = r.time;
+    show("notyet");
+    clearTimeout(nyTimer);
+    var wait = r.startsAt - r.now;   // both are server time, so this device's clock does not matter
+    if (wait > 0 && wait < 2147483000) nyTimer = setTimeout(function () { lookup(S.code, true); }, wait + 1500);
+  }
+  function showExpired(r) {
+    clearTimeout(nyTimer);
+    $("#exTitle").textContent = "Hello, " + firstName(r.name);
+    $("#exDate").textContent = r.date; $("#exTime").textContent = r.time; $("#exMins").textContent = r.windowMinutes || 60;
+    show("expired");
+  }
+  $("#nyCheck").addEventListener("click", function () { lookup(S.code); });
+  $("#exBack").addEventListener("click", function () { SES.clear(); S.code = ""; codeInput.value = ""; show("login"); });
   /* "Paper submitted" page. Also leaves a small marker for tolnigeria.com so the exam card on the course page greys out on this browser. */
   function showDone(name) {
     $("#doneTitle").textContent = "Thank you, " + firstName(name);
@@ -75,6 +95,7 @@
     API.get({ action: "start", code: S.code }).then(function (r) {
       if (!r.ok) { SES.clear(); setErr($("#loginError"), r.error || "Something went wrong."); return show("login"); }
       if (r.state === "submitted" || r.state === "released") return showDone(r.name || S.name);
+      if (r.state === "notyet" || r.state === "expired") { r.name = r.name || S.name; return route(r); }
       S.name = r.name; S.questions = r.questions; S.startedAt = r.startedAt; S.deadline = r.deadline;
       S.skew = r.now - Date.now();   // server time minus this device's time
       S.answers = {}; S.flags = {}; S.switches = 0;
