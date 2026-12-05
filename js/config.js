@@ -7,7 +7,6 @@ window.EXAM_CONFIG = {
   EXAM_TITLE: "Professional HR Certification Examination (Level 1)",
   ISSUER: "Traction Outsourcing Limited",
   RESIT_FEE: "$50",
-  DISPUTE_DAYS: 7,
   SUPPORT_EMAIL: "partner@tolnigeria.com",
   // Put the LinkedIn company page ID here once the page exists, so the logo shows on LinkedIn.
   LINKEDIN_ORG_ID: ""

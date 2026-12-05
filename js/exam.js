@@ -254,7 +254,6 @@
     var badge = $("#resBadge");
     badge.textContent = passed ? "Pass" : "Did not pass";
     badge.className = "ex-badge " + (passed ? "ex-b-pass" : "ex-b-fail");
-    $("#resPass").textContent = "Pass mark " + r.passMark + "%";
     var ar = $("#resAreas"); ar.innerHTML = "<h2>Your score by area</h2>";
     (r.areas || []).forEach(function (a) {
       var d = document.createElement("div"); d.className = "ex-area";
@@ -271,10 +270,6 @@
     var rn = $("#resitNote");
     if (!passed) { rn.hidden = false; rn.textContent = "To sit the exam again, a resit fee of " + CFG.RESIT_FEE + " applies. Please speak to your trainer to arrange it. The area scores above show where to focus."; }
     else rn.hidden = true;
-    var db = $("#disputeBox"); db.innerHTML = "";
-    if (r.dispute) db.innerHTML = '<div class="ex-note ex-info">Your dispute (' + FMT.esc(r.dispute.ref) + ') has been received. We will reply by email within 5 working days.</div>';
-    else if (r.canDispute) db.innerHTML = '<p class="ex-muted">If you believe your result is wrong, you can ask for it to be reviewed until ' + FMT.longDateTime(r.disputeDeadline) + '.</p><a class="ex-btn ex-ghost" href="/dispute/">Dispute this result</a>';
-    else if (r.disputeDeadline) db.innerHTML = '<p class="ex-muted">The ' + CFG.DISPUTE_DAYS + '-day period for disputing this result has ended.</p>';
     show("result");
   }
   /* ---------- start up ---------- */
