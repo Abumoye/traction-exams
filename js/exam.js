@@ -16,6 +16,22 @@
   /* ---------- 1. code ---------- */
   var loginForm = $("#loginForm"), codeInput = $("#codeInput");
 
+  /* The access code looks like SZH-V7BXK5. Students often type or paste it without the dash, so the box adds the dash
+     after the first 3 characters by itself, turns letters into capitals and drops spaces and other stray characters. */
+  function tidyCode(v) {
+    v = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    return v.length > 3 ? v.slice(0, 3) + "-" + v.slice(3) : v;
+  }
+  codeInput.addEventListener("input", function () {
+    var raw = codeInput.value, pos = codeInput.selectionStart;
+    var before = tidyCode(raw.slice(0, pos == null ? raw.length : pos)).replace(/-/g, "").length;
+    var tidy = tidyCode(raw);
+    if (tidy === raw) return;
+    codeInput.value = tidy;
+    var caret = before > 3 ? before + 1 : before;
+    try { codeInput.setSelectionRange(caret, caret); } catch (x) {}
+  });
+
   function lookup(code, silent) {
     var btn = $("#loginBtn");
     setErr($("#loginError"), "");
@@ -68,7 +84,7 @@
 
   loginForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var code = codeInput.value.trim().toUpperCase();
+    var code = tidyCode(codeInput.value);
     if (code) lookup(code);
   });
 
