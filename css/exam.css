@@ -1,4 +1,4 @@
-/* Traction Outsourcing Limited: Professional HR Certification Exam portal (exams.tolnigeria.com) */
+/* Traction Outsourcing Limited: Associate Professional in Human Resource Management (aPHRM) Exam portal (exams.tolnigeria.com) */
 :root{
   --ink:#1d1d1f;--ink-soft:#49494d;--ink-faint:#6e6e73;--white:#fff;--ash:#f5f4f2;--ash-deep:#eeece8;
   --hairline:rgba(29,29,31,.08);--orange:#e35f26;--orange-dark:#c14e1c;--orange-soft:#fdece2;--orange-glow:rgba(227,95,38,.25);
@@ -172,30 +172,39 @@ dialog h2{margin-top:0}
 .ex-spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:exspin .7s linear infinite}
 @keyframes exspin{to{transform:rotate(360deg)}}
 
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/montserrat-400.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/montserrat-700.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/montserrat-800.woff2) format("woff2")}
 /* Certificate (A4 landscape) */
 .cert-toolbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
 .cert-fit{margin:0 auto;overflow:hidden}
-.cert-page{width:1123px;height:794px;background:#fff;position:relative;transform-origin:top left;box-shadow:0 12px 40px rgba(29,29,31,.15);color:var(--ink)}
-.cert-frame{position:absolute;inset:26px;border:6px solid var(--orange);}
-.cert-frame::before{content:"";position:absolute;inset:8px;border:1.5px solid var(--ink)}
-.cert-inner{position:absolute;inset:60px 90px 50px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.cert-logo{height:78px;width:auto;display:block;margin:6px 0 0}
-.cert-title{margin:26px 0 0;font-size:40px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-.cert-sub{margin:6px 0 0;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange)}
-.cert-certify{margin:30px 0 4px;font-size:17px;color:var(--ink-soft)}
-.cert-name{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1.15;font-weight:700;color:var(--ink);max-width:880px;word-break:break-word}
-.cert-rule{width:360px;height:3px;background:var(--orange);margin:14px 0 18px;border-radius:3px}
-.cert-body{font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:800px;margin:0}
-.cert-course{font-size:26px;font-weight:800;color:var(--ink);margin:8px 0 0;letter-spacing:.02em}
-.cert-foot{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:24px;text-align:left}
-.cert-foot .cert-meta{font-size:14px;line-height:1.7;color:var(--ink-soft)}
-.cert-foot .cert-meta b{color:var(--ink)}
-.cert-sign{text-align:center}
-.cert-sign .cert-line{border-top:1.5px solid var(--ink);padding-top:8px;font-weight:700;font-size:16px}
-.cert-sign small{display:block;color:var(--ink-faint);font-size:12px;margin-top:2px}
-.cert-qr{display:flex;gap:12px;align-items:center;justify-content:flex-end;text-align:right;font-size:11.5px;color:var(--ink-faint)}
-.cert-qr svg{width:92px;height:92px;display:block}
-.cert-qr b{display:block;color:var(--ink);font-size:12.5px;letter-spacing:.03em;word-break:break-all}
+.cert-page{width:1123px;height:794px;background:#fafafa;position:relative;overflow:hidden;transform-origin:top left;box-shadow:0 12px 40px rgba(29,29,31,.15);color:var(--ink);font-family:"Montserrat",var(--font)}
+.cert-map{position:absolute;left:50%;top:50%;width:720px;height:auto;transform:translate(-50%,-50%);max-width:none}
+.cert-deco{position:absolute;inset:0;width:100%;height:100%}
+.cert-inner{position:absolute;left:0;right:0;top:36px;bottom:30px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cert-logo{height:70px;width:auto;display:block;margin:0}
+.ex-section .cert-title{margin:16px 0 0;font-family:"Montserrat",var(--font);font-size:52px;line-height:1.1;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-align:center}
+.cert-sub{margin:4px 0 0;font-size:19px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.cert-diamonds{display:flex;gap:8px;margin:14px 0 0}
+.cert-diamonds i{display:block;width:7px;height:7px;background:var(--ink);transform:rotate(45deg)}
+.cert-presented{display:flex;align-items:center;gap:16px;margin:20px 0 0;font-size:13.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.cert-pl{display:block;width:100px;height:1.5px;background:var(--ink)}
+.ex-section .cert-name{margin:10px 0 0;font-family:"Montserrat",var(--font);font-size:58px;line-height:1.2;font-weight:700;color:var(--orange);max-width:900px;text-align:center;white-space:nowrap}
+.cert-body{font-size:15.5px;line-height:1.6;font-weight:400;color:var(--ink-faint);max-width:700px;margin:12px 0 0}
+.cert-course{margin:18px 0 0;font-size:26px;line-height:1.2;font-weight:700;color:#3a3a3c;white-space:nowrap}
+.cert-meta{display:flex;gap:34px;justify-content:center;margin:20px 0 0;font-size:14px;color:var(--ink)}
+.cert-meta span{margin-right:8px}
+.cert-meta b{display:inline-block;min-width:92px;padding:0 6px 2px;border-bottom:1.5px solid var(--ink);font-weight:500;color:var(--ink)}
+.cert-bottom{display:grid;grid-template-columns:1fr 210px 1fr;align-items:center;width:800px;margin:14px 0 0}
+.cert-emblem{width:210px;height:auto;display:block}
+.cert-issuer{text-align:left;font-size:12px;color:var(--ink-faint)}
+.cert-issuer small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.cert-issuer b{display:block;color:var(--ink);font-weight:700;font-size:13.5px;margin-top:2px}
+.cert-qr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--ink-faint)}
+.cert-qr svg{width:84px;height:84px;display:block}
+.cert-qr small{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.cert-legal{margin:auto 0 0;max-width:780px;font-size:10px;line-height:1.7;letter-spacing:.07em;color:var(--ink-soft)}
 .cert-stamp{position:absolute;top:290px;left:50%;transform:translateX(-50%) rotate(-14deg);font-size:96px;font-weight:900;letter-spacing:.12em;color:rgba(179,38,30,.16);border:10px solid rgba(179,38,30,.16);padding:0 26px;border-radius:14px;pointer-events:none}
 .cert-stamp.cert-stamp-expired{color:rgba(122,92,0,.16);border-color:rgba(122,92,0,.16)}
 @page{size:A4 landscape;margin:0}

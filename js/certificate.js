@@ -13,6 +13,12 @@
     wrap.style.width = Math.round(1123 * k) + "px";
     wrap.style.height = Math.round(794 * k) + "px";
   }
+  /* Long names or titles shrink to fit on one line instead of running off the page. */
+  function fitText(el, maxW) {
+    el.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > maxW && size > 20) { size -= 1; el.style.fontSize = size + "px"; }
+  }
   window.addEventListener("resize", fit);
   window.addEventListener("beforeprint", function () { var p = $("#certPage"); p.style.transform = "none"; var w = $("#certFit"); w.style.width = "1123px"; w.style.height = "794px"; });
   window.addEventListener("afterprint", fit);
@@ -27,12 +33,12 @@
     if (!r.found) return showMsg("<h1>Certificate not found</h1><p class=\"ex-muted\">We could not find a certificate with this number.</p><div class=\"ex-actions\"><a class=\"ex-btn\" href=\"/verify/\">Verify a certificate</a></div>");
     if (r.status === "Revoked") return showMsg("<h1>Certificate revoked</h1><p class=\"ex-muted\">This certificate has been revoked and is no longer valid.</p>");
     $("#cName").textContent = r.name;
-    $("#cCourse").textContent = r.course.toUpperCase();
+    $("#cCourse").textContent = r.course;
+    $("#cCourseShort").textContent = String(r.course).replace(/\s*\([^)]*\)\s*$/, "");
     $("#cIssued").textContent = FMT.longDate(r.issued);
     $("#cUntil").textContent = FMT.longDate(r.validUntil);
     $("#cId").textContent = r.id;
     var url = CFG.PORTAL_URL + "/verify/?id=" + r.id;
-    $("#cUrlText").textContent = r.id;
     var qr = qrcode(0, "M"); qr.addData(url); qr.make();
     $("#cQr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
     $("#linkedBtn").href = FMT.linkedIn(r);
@@ -40,7 +46,9 @@
     $("#cStamp").hidden = r.status !== "Expired";
     document.title = "Certificate " + r.id + " | Traction Outsourcing Exams";
     msg.hidden = true; area.hidden = false;
+    fitText($("#cName"), 900); fitText($("#cCourse"), 900);
     fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitText($("#cName"), 900); fitText($("#cCourse"), 900); });
   }).catch(function () { showMsg("<h1>Certificate</h1><p class=\"ex-muted\">We could not reach the certificate service. Please check your connection and try again.</p>"); });
 
   $("#printBtn").addEventListener("click", function () { window.print(); });

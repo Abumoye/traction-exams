@@ -3,8 +3,8 @@ window.EXAM_CONFIG = {
   // The Google Apps Script web app address (Deploy > New deployment > Web app > copy the URL).
   API: "https://script.google.com/macros/s/AKfycbwHrgfAihc-iU-Me0nKxJxWUghYRBMewWtjUljhlQOZDnu4sQzyWL5PzYoNCGF-TMbB/exec",
   PORTAL_URL: "https://exams.tolnigeria.com",
-  COURSE: "Professional HR Certification (Level 1)",
-  EXAM_TITLE: "Professional HR Certification Examination (Level 1)",
+  COURSE: "Associate Professional in Human Resource Management (aPHRM)",
+  EXAM_TITLE: "Associate Professional in Human Resource Management (aPHRM) Examination",
   ISSUER: "Traction Outsourcing Limited",
   RESIT_FEE: "$50",
   SUPPORT_EMAIL: "partner@tolnigeria.com",
