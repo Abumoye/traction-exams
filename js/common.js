@@ -62,9 +62,13 @@
     }
   };
 
+  /* The access code is deliberately NOT remembered by the browser. Every time the exam page is opened or refreshed the
+     candidate must type the code again (the server still lets a started paper resume until its time runs out).
+     The old versions kept the code in sessionStorage, so a restored or refreshed tab signed straight back in. */
+  try { sessionStorage.removeItem("ex_code"); } catch (e) {}
   window.ExamSession = {
-    get: function () { try { return sessionStorage.getItem("ex_code") || ""; } catch (e) { return ""; } },
-    set: function (c) { try { sessionStorage.setItem("ex_code", c); } catch (e) {} },
-    clear: function () { try { sessionStorage.removeItem("ex_code"); } catch (e) {} }
+    get: function () { return ""; },
+    set: function () {},
+    clear: function () {}
   };
 })();
