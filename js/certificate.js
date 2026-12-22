@@ -36,12 +36,20 @@
     $("#cCourse").textContent = r.course;
     $("#cCourseShort").textContent = String(r.course).replace(/\s*\([^)]*\)\s*$/, "");
     $("#cIssued").textContent = FMT.longDate(r.issued);
-    $("#cUntil").textContent = FMT.longDate(r.validUntil);
+    var thanks = r.type === "Appreciation";   /* Certificate of Appreciation (for example for a facilitator): no expiry, no LinkedIn */
+    $("#cUntil").textContent = r.validUntil ? FMT.longDate(r.validUntil) : "";
+    $("#cUntilRow").hidden = !r.validUntil;
+    $("#cSub").textContent = thanks ? "of Appreciation" : "of Achievement";
+    if (thanks) $("#cBody").textContent = "in recognition of facilitating the course";
+    /* SVG elements have no .hidden property, so the attribute is set directly. */
+    if (thanks) { $("#cEmblem").setAttribute("hidden", ""); $("#cSeal").removeAttribute("hidden"); }
+    else { $("#cSeal").setAttribute("hidden", ""); $("#cEmblem").removeAttribute("hidden"); }
+    $("#linkedBtn").hidden = thanks;
     $("#cId").textContent = r.id;
     var url = CFG.PORTAL_URL + "/verify/?id=" + r.id;
     var qr = qrcode(0, "M"); qr.addData(url); qr.make();
     $("#cQr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    $("#linkedBtn").href = FMT.linkedIn(r);
+    if (!thanks) $("#linkedBtn").href = FMT.linkedIn(r);
     $("#verifyLink").href = "/verify/?id=" + encodeURIComponent(r.id);
     $("#cStamp").hidden = r.status !== "Expired";
     document.title = "Certificate " + r.id + " | Traction Outsourcing Exams";

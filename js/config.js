@@ -8,6 +8,6 @@ window.EXAM_CONFIG = {
   ISSUER: "Traction Outsourcing Limited",
   RESIT_FEE: "$50",
   SUPPORT_EMAIL: "partner@tolnigeria.com",
-  // Put the LinkedIn company page ID here once the page exists, so the logo shows on LinkedIn.
-  LINKEDIN_ORG_ID: ""
+  // LinkedIn company page ID of Traction Outsourcing Limited, so the logo shows on LinkedIn.
+  LINKEDIN_ORG_ID: "147165910"
 };
